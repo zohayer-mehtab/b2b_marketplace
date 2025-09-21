@@ -13,5 +13,9 @@ function showProductList()
     include 'View/Shared/footer.php';
 }
 
+function showLogin()
+{
+    include 'View/Public/login.php';
+}
 
 ?>

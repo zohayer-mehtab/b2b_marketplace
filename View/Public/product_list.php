@@ -1,20 +1,37 @@
-<?php
+<div class="category-filters">
+    <?php
+    $all_class = empty($categoryId) ? 'active' : '';
+    echo '<a href="index.php?page=products" class="category-btn ' . $all_class . '">All</a>';
 
-$product = getProducts();
-echo '<h2>Product Listings</h2>';
-echo '<p>Temporary</p>';
-
-echo '<div class="product-list">';
-if (!empty($products)) {
-    foreach ($products as $product) {
-        echo '<div class="product-item">';
-        echo '<h3>' . htmlspecialchars($product['name']) . '</h3>';
-        echo '<p>' . htmlspecialchars($product['description']) . '</p>';
-        echo '</div>';
+    if (!empty($categories)) {
+        foreach ($categories as $category) {
+            if (isset($category['Name']) && isset($category['ID'])) {
+                $category_class = ($categoryId == $category['ID']) ? 'active' : '';
+                $url = 'index.php?page=products&category=' . urlencode($category['ID']);
+                echo '<a href="' . $url . '" class="category-btn ' . $category_class . '">' . htmlspecialchars($category['Name']) . '</a>';
+            }
+        }
     }
-} else {
-    echo '<p>No products found.</p>';
-}
-echo '</div>';
+    ?>
+</div>
 
-?>
+<div class="product-grid">
+    <?php
+    if (!empty($products) && is_array($products)) {
+        foreach ($products as $product) {
+            if (isset($product['Title']) && isset($product['Description']) && isset($product['Price'])) {
+                echo '<div class="product-card">';
+                echo '<img src="https://placehold.co/400x300/F1F5F9/111827?text=Product+1" alt="Product 1">';
+                echo '<div class="details">';
+                echo '<h2>' . htmlspecialchars($product['Title']) . '</h2>';
+                echo '<p class="description">' . htmlspecialchars($product['Description']) . '</p>';
+                echo '<p class="price">' . htmlspecialchars($product['Price']) . '</p>';
+                echo '</div>';
+                echo '</div>';
+            }
+        }
+    } else {
+        echo '<p>No products found for this category.</p>';
+    }
+    ?>
+</div>

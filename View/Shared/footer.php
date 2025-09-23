@@ -1,5 +1,3 @@
-<!DOCTYPE html>
-<html>
 <footer class="site-footer">
     <div class="footer-top">
         <h1>b2b marketplace. We're here</h1>

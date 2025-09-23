@@ -1,11 +1,11 @@
 <?php
 require_once 'Model/Product.php';
 
-
 function showProductList()
 {
-
-    $products = getProducts();
+    $categoryId = isset($_GET['category']) ? (int) $_GET['category'] : null;
+    $products = getProducts($categoryId);
+    $categories = getCategories();
 
 
     include 'View/Shared/header.php';
@@ -17,5 +17,3 @@ function showLogin()
 {
     include 'View/Public/login.php';
 }
-
-?>

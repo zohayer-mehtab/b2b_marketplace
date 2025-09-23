@@ -1,16 +1,36 @@
 <?php
+require_once("db.php");
 
-
-function getProducts()
+function getProducts($categoryId = null)
 {
+    $con = getConnection();
+    $sql = "SELECT * FROM product";
 
+    if ($categoryId !== null && $categoryId > 0) {
+        $sql .= " WHERE Category_id = " . $categoryId;
+    }
 
-    return [
-        ['id' => 1, 'name' => 'Laptop', 'description' => 'High performance Gaming laptop.'],
-        ['id' => 2, 'name' => 'Iphone 17', 'description' => 'Latest model smartphone.'],
-
-    ];
+    $result = mysqli_query($con, $sql);
+    $products = [];
+    if ($result) {
+        while ($row = mysqli_fetch_assoc($result)) {
+            $products[] = $row;
+        }
+    }
+    return $products;
 }
 
+function getCategories()
+{
+    $con = getConnection();
+    $sql = "SELECT * FROM category";
+    $result = mysqli_query($con, $sql);
+    $categories = [];
+    if ($result) {
+        while ($row = mysqli_fetch_assoc($result)) {
+            $categories[] = $row;
+        }
+    }
+    return $categories;
+}
 
-?>

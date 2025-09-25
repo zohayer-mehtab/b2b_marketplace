@@ -1,6 +1,6 @@
 <?php
 require_once 'Model/Product.php';
-
+require_once 'Model/User.php';
 function showProductList()
 {
     $categoryId = isset($_GET['category']) ? (int) $_GET['category'] : null;
@@ -17,3 +17,11 @@ function showLogin()
 {
     include 'View/Public/login.php';
 }
+
+
+function showSignup()
+{
+    include 'View/Public/signUp.php';
+}
+
+

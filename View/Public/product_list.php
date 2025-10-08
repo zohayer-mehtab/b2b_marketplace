@@ -20,12 +20,16 @@
     if (!empty($products) && is_array($products)) {
         foreach ($products as $product) {
             if (isset($product['Title']) && isset($product['Description']) && isset($product['Price'])) {
+                $image_path = (!empty($product['Image_path']) && file_exists($product['Image_path'])) 
+                              ? htmlspecialchars($product['Image_path']) 
+                              : 'https://placehold.co/400x300/F1F5F9/111827?text=No+Image';
+
                 echo '<div class="product-card">';
-                echo '<img src="https://placehold.co/400x300/F1F5F9/111827?text=Product+1" alt="Product 1">';
+                echo '<img src="' . $image_path . '" alt="' . htmlspecialchars($product['Title']) . '">';
                 echo '<div class="details">';
                 echo '<h2>' . htmlspecialchars($product['Title']) . '</h2>';
                 echo '<p class="description">' . htmlspecialchars($product['Description']) . '</p>';
-                echo '<p class="price">' . htmlspecialchars($product['Price']) . '</p>';
+                echo '<p class="price">$' . htmlspecialchars($product['Price']) . '</p>';
                 echo '</div>';
                 echo '</div>';
             }

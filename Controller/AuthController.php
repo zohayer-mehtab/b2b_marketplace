@@ -15,6 +15,7 @@ function handleLogin()
 
     if ($user) {
         session_start();
+        $_SESSION['id'] = $user['ID'];
         $_SESSION['email'] = $user['Email'];
         $_SESSION['role'] = $user['role'];
         $_SESSION['name'] = $user['Name'];
@@ -70,8 +71,8 @@ function handleSignup()
 }
 function handleLogout()
 {
+    session_start();
     session_unset();
     session_destroy();
     header('Location: index.php?page=login');
 }
-

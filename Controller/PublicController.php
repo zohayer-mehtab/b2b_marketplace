@@ -24,4 +24,4 @@ function showSignup()
     include 'View/Public/signUp.php';
 }
 
-
+?>

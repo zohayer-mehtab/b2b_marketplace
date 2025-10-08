@@ -7,6 +7,7 @@ session_start();
 
 require_once 'Controller/PublicController.php';
 require_once 'Controller/AuthController.php';
+require_once 'Controller/BuyerController.php';
 
 $action = $_GET['action'] ?? null;
 if ($action === 'logout') {
@@ -29,6 +30,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     switch ($page) {
         case 'products':
             showProductList();
+            break;
+        case 'order':
+            makeOrder();
             break;
         case 'login':
             showLogin();

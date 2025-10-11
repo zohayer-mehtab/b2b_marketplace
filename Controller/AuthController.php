@@ -8,7 +8,7 @@ function handleLogin()
 
     if (empty($email) || empty($password)) {
         header('Location: index.php?page=login&error=empty');
-        
+
     }
 
     $user = validateUser($email, $password);
@@ -23,7 +23,7 @@ function handleLogin()
 
         switch ($user['role']) {
             case 1:
-                header('Location: index.php?page=buyer_dashboard');
+                header('Location: index.php?page=products');
                 break;
             case 2:
                 header('Location: index.php?page=supplier_dashboard');
@@ -35,7 +35,7 @@ function handleLogin()
                 header('Location: index.php?page=login');
                 break;
         }
-        
+
     } else {
 
         header('Location: index.php?page=login&error=invalid_info');
@@ -44,7 +44,7 @@ function handleLogin()
 
 function handleSignup()
 {
-    
+
     $name = $_POST['name'] ?? '';
     $email = $_POST['email'] ?? '';
     $phone = $_POST['phone'] ?? '';
@@ -58,13 +58,13 @@ function handleSignup()
 
     }
 
-    
+
     $isCreated = createUser($name, $email, $phone, $address, $password, $role);
 
     if ($isCreated) {
 
         header('Location: index.php?page=login&signup=success');
- 
+
     } else {
         header('Location: index.php?page=signup&error=already_exist');
     }

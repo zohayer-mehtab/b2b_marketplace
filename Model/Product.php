@@ -1,23 +1,55 @@
 <?php
 require_once("db.php");
 
-function getProducts($categoryId = null)
+function getProducts()
 {
     $con = getConnection();
-    $sql = "SELECT * FROM product";
-
-    if ($categoryId !== null && $categoryId > 0) {
-        $sql .= " WHERE Category_id = " . (int)$categoryId;
-    }
-
-    $result = mysqli_query($con, $sql);
-    $products = [];
-    if ($result) {
-        while ($row = mysqli_fetch_assoc($result)) {
-            $products[] = $row;
+    $sql_products = "SELECT * FROM product";
+    $result_products = mysqli_query($con, $sql_products);
+    $products_with_details = [];
+    if ($result_products) {
+        while ($product = mysqli_fetch_assoc($result_products)) {
+            $supplier_id = (int) $product['Supplier_id'];
+            $sql_supplier = "SELECT Name FROM users WHERE ID = {$supplier_id}";
+            $result_supplier = mysqli_query($con, $sql_supplier);
+            $supplier_name = 'Unknown Supplier';
+            if ($result_supplier && mysqli_num_rows($result_supplier) > 0) {
+                $supplier_row = mysqli_fetch_assoc($result_supplier);
+                $supplier_name = $supplier_row['Name'];
+            }
+            $product['SupplierName'] = $supplier_name;
+            $products_with_details[] = $product;
         }
     }
-    return $products;
+    return $products_with_details;
+}
+
+function getProductById($product_id)
+{
+    $con = getConnection();
+    $sql = "SELECT * FROM product WHERE ID = " . (int) $product_id;
+    $result = mysqli_query($con, $sql);
+    if ($result) {
+        return mysqli_fetch_assoc($result);
+    }
+    return null;
+}
+
+function getSupplierByProductId($product_id)
+{
+    $con = getConnection();
+    $product_sql = "SELECT Supplier_id FROM product WHERE ID = " . (int) $product_id;
+    $product_result = mysqli_query($con, $product_sql);
+    if ($product_result && mysqli_num_rows($product_result) > 0) {
+        $product_row = mysqli_fetch_assoc($product_result);
+        $supplier_id = $product_row['Supplier_id'];
+        $supplier_sql = "SELECT Name FROM users WHERE ID = " . (int) $supplier_id;
+        $supplier_result = mysqli_query($con, $supplier_sql);
+        if ($supplier_result) {
+            return mysqli_fetch_assoc($supplier_result);
+        }
+    }
+    return null;
 }
 
 function getCategories()
@@ -37,11 +69,11 @@ function getCategories()
 function createProduct($supplier_id, $category_id, $title, $description, $price, $quantity, $status, $image)
 {
     $con = getConnection();
-    
-    $supplier_id = (int)$supplier_id;
-    $category_id = (int)$category_id;
-    $price = (float)$price;
-    $quantity = (int)$quantity;
+
+    $supplier_id = (int) $supplier_id;
+    $category_id = (int) $category_id;
+    $price = (float) $price;
+    $quantity = (int) $quantity;
 
     $sql = "INSERT INTO product (Supplier_id, Category_id, Title, Description, Price, Quantity, Status) 
             VALUES ({$supplier_id}, {$category_id}, '{$title}', '{$description}', {$price}, {$quantity}, '{$status}')";
@@ -57,7 +89,7 @@ function createProduct($supplier_id, $category_id, $title, $description, $price,
 
     if (isset($image) && $image['error'] === UPLOAD_ERR_OK) {
         $allowed_types = ['image/jpeg', 'image/png', 'image/jpg'];
-        $max_size = 2 * 1024 * 1024; 
+        $max_size = 2 * 1024 * 1024;
 
         if (in_array($image['type'], $allowed_types) && $image['size'] <= $max_size) {
             $target_dir = "uploads/";

@@ -37,7 +37,7 @@
             <span>marketplace</span>
         </div>
         <div class="footer-copyright">
-            &copy; 2022 b2b. All Rights Reserved.
+            &copy; 2025 b2b. All Rights Reserved.
         </div>
         <div class="footer-socials">
             <a href="#" aria-label="Facebook">

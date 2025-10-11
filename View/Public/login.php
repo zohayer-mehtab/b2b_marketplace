@@ -1,7 +1,7 @@
 <?php
 if (isset($_SESSION["email"]) && isset($_SESSION["role"])) {
     if ($_SESSION["role"] == 1) {
-        header("Location: index.php?page=buyer_dashboard");
+        header('Location: index.php?page=products');
         exit();
     } elseif ($_SESSION["role"] == 2) {
         header("Location: index.php?page=supplier_dashboard");
@@ -65,4 +65,3 @@ if (isset($_SESSION["email"]) && isset($_SESSION["role"])) {
 </body>
 
 </html>
-

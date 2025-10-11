@@ -13,6 +13,30 @@ function showProductList()
     include 'View/Shared/footer.php';
 }
 
+function showProductDetails()
+{
+    $productId = isset($_GET['id']) ? (int) $_GET['id'] : 0;
+    if ($productId <= 0) {
+        exit('Invalid product ID.');
+    }
+
+    $product = getProductById($productId);
+
+    if (!$product) {
+
+        exit('Product not found.');
+    }
+
+    $supplier = getSupplierByProductId($productId);
+    $product['SupplierName'] = $supplier['Name'];
+
+
+    include 'View/Shared/header.php';
+    include 'View/Public/product_details.php';
+    include 'View/Shared/footer.php';
+}
+
+
 function showLogin()
 {
     include 'View/Public/login.php';

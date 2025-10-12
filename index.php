@@ -27,6 +27,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         handleUpdateProfile();
     } elseif ($action === 'add_category') {
         handleAddCategory();
+    } elseif ($action === 'update_order_status') {
+        handleUpdateOrderStatus();
+    } elseif ($action === 'update_product_quantity') {
+        handleUpdateProductQuantity();
+    } elseif ($action === 'update_product_approval') {
+        handleUpdateProductApprovalStatus();
     }
 } else {
 
@@ -43,6 +49,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 break;
             case 'remove_category':
                 handleRemoveCategory();
+                break;
+            case 'remove_product':
+                handleRemoveProduct();
                 break;
         }
     }
@@ -72,10 +81,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             showProfile();
             break;
         case 'supplier_dashboard':
-            include 'View/Supplier/dashboard.php';
+            showSupplierDashboard();
+            break;
+        case 'supplier_orders':
+            showSupplierOrders();
             break;
         case 'add_product':
             showAddProductForm();
+            break;
+        case 'restock_products':
+            showRestockProducts();
             break;
         case 'admin_dashboard':
             showUsers();
@@ -92,4 +107,3 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             break;
     }
 }
-

@@ -19,13 +19,19 @@ $image_path = (!empty($product['Image_path']) && file_exists($product['Image_pat
             <p class="product-supplier">By: <?php echo htmlspecialchars($product['SupplierName']); ?></p>
             <p class="product-price">$<?php echo htmlspecialchars(number_format($product['Price'], 2)); ?></p>
 
-            <form action="index.php?action=add_to_quotation&product_id=<?php echo $product['ID']; ?>" method="POST">
-                <div class="quantity-selector">
-                    <label for="quantity">Quantity:</label>
-                    <input type="number" id="quantity" name="quantity" value="1" min="1" class="quantity-input">
+            <?php if ($product['Status'] === 'Stockout' || $product['Quantity'] == 0): ?>
+                <div class="stockout-div">
+                    Stock Out
                 </div>
-                <button type="submit" class="quotation-btn-large">Get a Quotation</button>
-            </form>
+            <?php else: ?>
+                <form action="index.php?action=add_to_quotation&product_id=<?php echo $product['ID']; ?>" method="POST">
+                    <div class="quantity-selector">
+                        <label for="quantity">Quantity:</label>
+                        <input type="number" id="quantity" name="quantity" value="1" min="1" max="<?php echo htmlspecialchars($product['Quantity']); ?>" class="quantity-input">
+                    </div>
+                    <button type="submit" class="quotation-btn-large">Get a Quotation</button>
+                </form>
+            <?php endif; ?>
         </div>
     </div>
     <div class="product-description-section">

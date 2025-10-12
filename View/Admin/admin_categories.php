@@ -142,11 +142,11 @@ if (!isset($_SESSION['email']) || !isset($_SESSION['role']) || $_SESSION['role']
 
     <div id="confirmationModal" class="modal-overlay">
         <div class="modal-content">
-            <h2>Confirm Deletion</h2>
-            <p>Are you sure you want to remove this item? This action cannot be undone.</p>
+            <h2 id="modalTitle">Confirm Deletion</h2>
+            <p id="modalText">Are you sure you want to remove this item? This action cannot be undone.</p>
             <div class="modal-actions">
                 <button id="cancelButton" class="modal-btn modal-btn-cancel">Cancel</button>
-                <a id="confirmLink" href="#" class="modal-btn modal-btn-confirm">Remove</a>
+                <button id="confirmAction" class="modal-btn modal-btn-confirm">Remove</button>
             </div>
         </div>
     </div>

@@ -14,6 +14,11 @@ function showUsers()
 
 function showAdminProducts()
 {
+    if (!isset($_SESSION['id']) || $_SESSION['role'] != 3) {
+        header('Location: index.php?page=login');
+        exit();
+    }
+    $products = getAllProducts();
     include 'View/Admin/admin_products.php';
 }
 
@@ -25,6 +30,25 @@ function showAdminCategories()
     }
     $categories = getCategories();
     include 'View/Admin/admin_categories.php';
+}
+
+function handleUpdateProductApprovalStatus()
+{
+    if (!isset($_SESSION['id']) || $_SESSION['role'] != 3) {
+        header('Location: index.php?page=login');
+        exit();
+    }
+
+    $product_id = $_POST['product_id'] ?? null;
+    $status = $_POST['approval_status'] ?? null;
+
+    if ($product_id && $status) {
+        updateProductApprovalStatus($product_id, $status);
+        header('Location: index.php?page=admin_products&success=status_updated');
+    } else {
+        header('Location: index.php?page=admin_products&error=update_failed');
+    }
+    exit();
 }
 
 function handleRemoveUser()
@@ -80,4 +104,3 @@ function handleRemoveCategory()
     header('Location: index.php?page=admin_categories&success=category_removed');
     exit();
 }
-

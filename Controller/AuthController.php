@@ -29,7 +29,7 @@ function handleLogin()
                 header('Location: index.php?page=supplier_dashboard');
                 break;
             case 3:
-                header('Location: index.php?page=admin_dashboard');
+                header('Location: index.php?page=profile');
                 break;
             default:
                 header('Location: index.php?page=login');

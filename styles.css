@@ -460,6 +460,10 @@ p:empty {
   margin-bottom: 20px;
 }
 
+.form-success-message.inline-message {
+    margin-bottom: 20px;
+}
+
 /* Order Request Page */
 .order-container {
   display: flex;
@@ -514,6 +518,10 @@ p:empty {
   border: 1px solid #cbd5e1;
   border-radius: 6px;
   text-align: center;
+}
+
+.orders-table .quantity-input {
+    width: 80px;
 }
 
 .remove-link {
@@ -638,6 +646,11 @@ p:empty {
   margin-bottom: 32px;
 }
 
+.dashboard-header .header-actions {
+    display: flex;
+    gap: 10px;
+}
+
 .dashboard-header h1 {
   font-size: 28px;
   font-weight: 700;
@@ -652,6 +665,33 @@ p:empty {
 .btn.btn-primary:hover {
   background-color: #0056b3;
   border-color: #0056b3;
+}
+
+.btn.btn-success {
+    background-color: #28a745;
+    color: white;
+    border-color: #28a745;
+}
+
+.btn.btn-success:hover {
+    background-color: #218838;
+    border-color: #1e7e34;
+}
+
+.btn.btn-secondary {
+    background-color: #6c757d;
+    color: white;
+    border-color: #6c757d;
+}
+
+.btn.btn-secondary:hover {
+    background-color: #5a6268;
+    border-color: #545b62;
+}
+
+.btn.btn-primary.btn-sm {
+    padding: 6px 12px;
+    font-size: 14px;
 }
 
 .content-wrapper {
@@ -692,6 +732,19 @@ p:empty {
   color: #212529;
 }
 
+.product-table-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.product-table-image {
+    width: 40px;
+    height: 40px;
+    border-radius: 4px;
+    object-fit: cover;
+}
+
 .status {
   display: inline-flex;
   align-items: center;
@@ -717,6 +770,14 @@ p:empty {
   background-color: #ffc107;
 }
 
+.status-confirmed {
+  background-color: #cce5ff;
+  color: #004085;
+}
+.status-confirmed::before {
+  background-color: #007bff;
+}
+
 .status-shipped,
 .status-processing {
   background-color: #d1ecf1;
@@ -727,11 +788,13 @@ p:empty {
   background-color: #17a2b8;
 }
 
+.status-available,
 .status-delivered,
 .status-completed {
   background-color: #d4edda;
   color: #155724;
 }
+.status-available::before,
 .status-delivered::before,
 .status-completed::before {
   background-color: #28a745;
@@ -745,6 +808,24 @@ p:empty {
   background-color: #dc3545;
 }
 
+.status-stockout {
+    background-color: #f8d7da;
+    color: #721c24;
+}
+.status-stockout::before {
+    background-color: #dc3545;
+}
+
+.stockout-row {
+    background-color: #f8d7da !important;
+    color: #721c24;
+}
+
+.stockout-row td {
+    color: #721c24;
+}
+
+
 .action-btn {
   background: transparent;
   border: none;
@@ -755,6 +836,12 @@ p:empty {
   text-align: center;
   padding: 48px;
   color: #6c757d;
+}
+
+.update-status-form {
+    display: flex;
+    gap: 10px;
+    align-items: center;
 }
 
 .btn-remove {
@@ -774,8 +861,24 @@ p:empty {
   background-color: #c82333;
 }
 
+.btn-update {
+  background-color: #28a745;
+  color: #ffffff;
+  padding: 6px 12px;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.btn-update:hover {
+  background-color: #218838;
+}
+
 /* --- MODAL STYLES --- */
-/* I've updated these styles for a better look and functionality */
 .modal-overlay {
   position: fixed;
   top: 0;
@@ -841,13 +944,13 @@ p:empty {
 }
 
 .modal-btn-confirm {
-  background-color: #dc3545;
+  background-color: #007bff;
   color: #ffffff;
-  border-color: #dc3545;
+  border-color: #007bff;
 }
 
 .modal-btn-confirm:hover {
-  background-color: #c82333;
+    background-color: #0056b3;
 }
 
 .modal-btn-cancel {
@@ -949,6 +1052,18 @@ p:empty {
   background-color: #0056b3;
 }
 
+.stockout-div {
+    width: 100%;
+    padding: 16px;
+    font-size: 18px;
+    font-weight: 500;
+    color: #721c24;
+    background-color: #f8d7da;
+    border: 1px solid #f5c6cb;
+    border-radius: 8px;
+    text-align: center;
+}
+
 .product-description-section {
   margin-top: 40px;
   padding: 40px;
@@ -972,6 +1087,12 @@ p:empty {
   color: #334155;
 }
 
+.status-select {
+    padding: 6px 10px;
+    border-radius: 6px;
+    border: 1px solid #ced4da;
+}
+
 @media (max-width: 768px) {
   .product-details-card {
     grid-template-columns: 1fr;
@@ -982,3 +1103,4 @@ p:empty {
     font-size: 28px;
   }
 }
+

@@ -4,10 +4,10 @@ if (isset($_SESSION["email"]) && isset($_SESSION["role"])) {
         header('Location: index.php?page=products');
         exit();
     } elseif ($_SESSION["role"] == 2) {
-        header("Location: index.php?page=supplier_dashboard");
+        header("Location: index.php?page=profile");
         exit();
     } else {
-        header("Location: index.php?page=admin_dashboard");
+        header("Location: index.php?page=profile");
         exit();
     }
 }

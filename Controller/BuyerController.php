@@ -17,6 +17,15 @@ function showBuyerDashboard()
 
 function showOrderRequest()
 {
+    $quotation_cart = $_SESSION['quotation_cart'] ?? [];
+    $products = $quotation_cart['products'] ?? [];
+    $supplier_info = null;
+
+    if (!empty($products)) {
+        $first_product_id = key($products);
+        $supplier_info = getSupplierByProductId($first_product_id);
+    }
+
     include 'View/Buyer/order_request.php';
     include 'View/Shared/footer.php';
 }

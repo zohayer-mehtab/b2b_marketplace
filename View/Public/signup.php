@@ -64,7 +64,7 @@
                     <select name="role" id="role" class="auth-select">
                         <option value="1">Buyer</option>
                         <option value="2">Supplier</option>
-                        <option value="3">Admin</option>
+                        <!-- <option value="3">Admin</option> -->
                     </select>
                 </div>
                 <button type="submit" class="auth-btn">Sign Up</button>

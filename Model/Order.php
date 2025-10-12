@@ -1,5 +1,6 @@
 <?php
 require_once("db.php");
+require_once("User.php");
 
 function getOrdersByBuyerId($buyer_id)
 {
@@ -11,26 +12,16 @@ function getOrdersByBuyerId($buyer_id)
 
     $orders_details = [];
     if ($result_orders) {
-
         while ($order = mysqli_fetch_assoc($result_orders)) {
-
-            $supplier_id = (int) $order['Supplier_id'];
-            $sql_supplier = "SELECT Name FROM users WHERE ID = {$supplier_id}";
-            $result_supplier = mysqli_query($con, $sql_supplier);
-
-            $supplier_name = 'Unknown';
-            if ($result_supplier && mysqli_num_rows($result_supplier) > 0) {
-                $supplier_row = mysqli_fetch_assoc($result_supplier);
-                $supplier_name = $supplier_row['Name'];
-            }
-            $order['SupplierName'] = $supplier_name;
+            $supplier = getUserById($order['Supplier_id']);
+            $order['SupplierName'] = $supplier['Name'] ?? 'Unknown';
 
             $order_id = (int) $order['ID'];
             $sql_total = "SELECT SUM(Quantity * Price) as TotalAmount FROM order_items WHERE Order_id = {$order_id}";
             $result_total = mysqli_query($con, $sql_total);
-
+            
             $total_amount = 0;
-            if ($result_total && mysqli_num_rows($result_total) > 0) {
+            if ($result_total) {
                 $total_row = mysqli_fetch_assoc($result_total);
                 $total_amount = $total_row['TotalAmount'] ?? 0;
             }
@@ -40,6 +31,48 @@ function getOrdersByBuyerId($buyer_id)
         }
     }
     return $orders_details;
+}
+
+function getOrdersBySupplierId($supplier_id)
+{
+    $con = getConnection();
+    $supplier_id = (int) $supplier_id;
+    $sql = "SELECT * FROM orders WHERE Supplier_id = {$supplier_id} ORDER BY OrderDate DESC";
+    $result = mysqli_query($con, $sql);
+    $orders = [];
+    if ($result) {
+        while ($row = mysqli_fetch_assoc($result)) {
+            $buyer = getUserById($row['Buyer_id']);
+            $row['BuyerName'] = $buyer['Name'] ?? 'Unknown Buyer';
+
+            $order_id = (int)$row['ID'];
+            $order_items = getOrderItems($order_id);
+            
+            $totalAmount = 0;
+            foreach ($order_items as $item) {
+                $totalAmount += $item['Quantity'] * $item['Price'];
+            }
+            $row['TotalAmount'] = $totalAmount;
+            
+            $orders[] = $row;
+        }
+    }
+    return $orders;
+}
+
+function getOrderItems($order_id)
+{
+    $con = getConnection();
+    $order_id = (int) $order_id;
+    $sql = "SELECT * FROM order_items WHERE Order_id = {$order_id}";
+    $result = mysqli_query($con, $sql);
+    $items = [];
+    if ($result) {
+        while ($row = mysqli_fetch_assoc($result)) {
+            $items[] = $row;
+        }
+    }
+    return $items;
 }
 
 
@@ -81,6 +114,15 @@ function createMessage($order_id, $sender_id, $receiver_id, $message_text)
 
     $sql = "INSERT INTO messages (Order_id, Sender_id, Receiver_id, Message_text) VALUES ({$order_id}, {$sender_id}, {$receiver_id}, '{$message_text}')";
 
+    return mysqli_query($con, $sql);
+}
+
+function updateOrderStatus($order_id, $status)
+{
+    $con = getConnection();
+    $order_id = (int) $order_id;
+    $status = mysqli_real_escape_string($con, $status);
+    $sql = "UPDATE orders SET Status = '{$status}' WHERE ID = {$order_id}";
     return mysqli_query($con, $sql);
 }
 
